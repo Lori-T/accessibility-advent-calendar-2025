@@ -1,0 +1,103 @@
+{% extends "/layouts/main.html" %}
+{% set fullWidth = true %}
+{% set pageTitle = "View your reports" %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">View your reports</h1>
+
+<p class="govuk-body">
+  You can view your previous Santa sighting reports
+  and check their progress.
+</p>
+
+{{ govukTable({
+  caption: "Your Santa sighting reports",
+  captionClasses: "govuk-table__caption--m",
+  firstCellIsHeader: true,
+  head: [
+    {
+      text: "Reference number"
+    },
+    {
+      text: "Date of sighting"
+    },
+    {
+      text: "Type of sighting"
+    },
+    {
+      text: "Status"
+    }
+  ],
+  rows: [
+    [
+      {
+        html: '<a href="questions/view-report" class="govuk-link">SANTA-2026-001</a>'
+      },
+      {
+        text: "24 December 2026"
+      },
+      {
+        text: "Santa Claus"
+      },
+      {
+        html: '<strong class="govuk-tag govuk-tag--blue">Submitted</strong>'
+      }
+    ],
+    [
+      {
+        text: "SANTA-2026-002"
+      },
+      {
+        text: "22 December 2026"
+      },
+      {
+        text: "Reindeer"
+      },
+      {
+        html: '<strong class="govuk-tag govuk-tag--yellow">Under review</strong>'
+      }
+    ],
+    [
+      {
+        text: "SANTA-2026-003"
+      },
+      {
+        text: "20 December 2026"
+      },
+      {
+        text: "Santa’s sleigh"
+      },
+      {
+        html: '<strong class="govuk-tag govuk-tag--green">Confirmed</strong>'
+      }
+    ],
+    [
+      {
+        text: "SANTA-2026-004"
+      },
+      {
+        text: "18 December 2026"
+      },
+      {
+        text: "Unusual lights in the sky"
+      },
+      {
+        html: '<strong class="govuk-tag govuk-tag--grey">Closed</strong>'
+      }
+    ]
+  ]
+}) }}
+
+{{ govukButton({
+  text: "Record another sighting",
+  href: "questions/start"
+}) }}
+
+<p class="govuk-body">
+  <a href="/" class="govuk-link">
+    Return to the exercise homepage
+  </a>
+</p>
+
+{% endblock %}

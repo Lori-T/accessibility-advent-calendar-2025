@@ -1,0 +1,85 @@
+{% extends "/layouts/main.html" %}
+{% set pageTitle = "Where did the sighting take place?" %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">
+  Where did the sighting take place?
+</h1>
+
+<form action="questions/sighting-description" method="post">
+
+  {{ govukSelect({
+    id: "country",
+    name: "country",
+    label: {
+      text: "Country"
+    },
+    value: data["country"],
+    items: [
+      {
+        value: "",
+        text: "Select a country"
+      },
+      {
+        value: "England",
+        text: "England"
+      },
+      {
+        value: "Scotland",
+        text: "Scotland"
+      },
+      {
+        value: "Wales",
+        text: "Wales"
+      },
+      {
+        value: "Northern Ireland",
+        text: "Northern Ireland"
+      },
+      {
+        value: "Other",
+        text: "Other"
+      }
+    ]
+  }) }}
+
+  {{ govukInput({
+    label: {
+      text: "Town or city"
+    },
+    id: "town",
+    name: "town",
+    value: data["town"]
+  }) }}
+
+  {{ govukInput({
+    label: {
+      text: "Postcode (optional)"
+    },
+    id: "postcode",
+    name: "postcode",
+    classes: "govuk-input--width-10",
+    value: data["postcode"]
+  }) }}
+
+  {{ govukTextarea({
+    name: "location-details",
+    id: "location-details",
+    label: {
+      text: "Location details (optional)"
+    },
+    hint: {
+      text: "For example, on a rooftop, in your garden or above a nearby building."
+    },
+    rows: 3,
+    value: data["location-details"]
+  }) }}
+
+  {{ govukButton({
+    text: "Continue"
+  }) }}
+
+</form>
+
+{% endblock %}

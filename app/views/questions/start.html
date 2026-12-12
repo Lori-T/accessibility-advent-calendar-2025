@@ -1,0 +1,43 @@
+{% extends "/layouts/main.html" %}
+{% set hideBackLink = true %}
+{% set pageTitle = "Record a Santa sighting" %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">Record a Santa sighting</h1>
+
+<p class="govuk-body">
+  Use this service to report a sighting of Santa Claus or other
+  unusual Christmas activity.
+</p>
+
+<p class="govuk-body">
+  The Department of Elfish Affairs uses these reports to monitor
+  Santa's movements during the festive season.
+</p>
+
+<h2 class="govuk-heading-m">Before you start</h2>
+
+<p class="govuk-body">You will need:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+  <li>your contact details</li>
+  <li>the date and location of your sighting</li>
+  <li>a description of what you saw or heard</li>
+</ul>
+
+<p class="govuk-body">
+  You can also upload a photograph if you have one.
+</p>
+
+<p class="govuk-body">
+  It takes around 5 minutes to complete this service.
+</p>
+
+{{ govukButton({
+  text: "Start now",
+  href: "questions/your-details",
+  isStartButton: true
+}) }}
+
+{% endblock %}

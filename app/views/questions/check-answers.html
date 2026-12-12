@@ -1,0 +1,233 @@
+{% extends "/layouts/main.html" %}
+{% set pageTitle = "Check your answers" %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">
+  Check your answers before submitting your report
+</h1>
+
+<h2 class="govuk-heading-m">Your details</h2>
+
+{{ govukSummaryList({
+  rows: [
+    {
+      key: {
+        text: "Full name"
+      },
+      value: {
+        text: data["full-name"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "questions/your-details",
+          text: "Change",
+          visuallyHiddenText: "full name"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Email address"
+      },
+      value: {
+        text: data["email"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "questions/your-details",
+          text: "Change",
+          visuallyHiddenText: "email address"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Telephone number"
+      },
+      value: {
+        text: data["telephone"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "questions/your-details",
+          text: "Change",
+          visuallyHiddenText: "telephone number"
+        }]
+      }
+    }
+  ]
+}) }}
+
+<h2 class="govuk-heading-m">Sighting details</h2>
+
+{% set sightingTypes = data["sighting-type"] %}
+
+{% if sightingTypes and sightingTypes is not string %}
+  {% set sightingTypes = sightingTypes | join(", ") %}
+{% endif %}
+
+{{ govukSummaryList({
+  rows: [
+    {
+      key: {
+        text: "Type of sighting"
+      },
+      value: {
+        text: sightingTypes or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "questions/sighting-type",
+          text: "Change",
+          visuallyHiddenText: "type of sighting"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Date of sighting"
+      },
+      value: {
+        text: data["sighting-date-day"] + "/" +
+              data["sighting-date-month"] + "/" +
+              data["sighting-date-year"]
+              if data["sighting-date-day"] and
+                 data["sighting-date-month"] and
+                 data["sighting-date-year"]
+              else "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "questions/sighting-date",
+          text: "Change",
+          visuallyHiddenText: "date of sighting"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Time of sighting"
+      },
+      value: {
+        text: data["sighting-time"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "questions/sighting-date",
+          text: "Change",
+          visuallyHiddenText: "time of sighting"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Country"
+      },
+      value: {
+        text: data["country"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "/sighting-location",
+          text: "Change",
+          visuallyHiddenText: "country"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Town or city"
+      },
+      value: {
+        text: data["town"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "/sighting-location",
+          text: "Change",
+          visuallyHiddenText: "town or city"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Postcode"
+      },
+      value: {
+        text: data["postcode"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "/sighting-location",
+          text: "Change",
+          visuallyHiddenText: "postcode"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Location details"
+      },
+      value: {
+        text: data["location-details"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "/sighting-location",
+          text: "Change",
+          visuallyHiddenText: "location details"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Description"
+      },
+      value: {
+        text: data["sighting-description"] or "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "questions/sighting-description",
+          text: "Change",
+          visuallyHiddenText: "description of sighting"
+        }]
+      }
+    },
+    {
+      key: {
+        text: "Photograph"
+      },
+      value: {
+        text: (data["photo-filename"] or "Not provided")
+              if data["has-photo"] == "Yes"
+              else "Not provided"
+      },
+      actions: {
+        items: [{
+          href: "/upload-evidence",
+          text: "Change",
+          visuallyHiddenText: "photograph"
+        }]
+      }
+    }
+  ]
+}) }}
+
+<h2 class="govuk-heading-m">Submit your report</h2>
+
+<p class="govuk-body">
+  By submitting this report, you confirm that the information
+  you have provided is accurate to the best of your knowledge.
+</p>
+
+<form action="questions/confirmation" method="post">
+
+  {{ govukButton({
+    text: "Submit report"
+  }) }}
+
+</form>
+
+{% endblock %}

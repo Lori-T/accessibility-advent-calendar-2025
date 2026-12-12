@@ -2,32 +2,69 @@
 {% set hideBackLink = true %}
 {% set fullWidth = true %}
 {% set largeTitle = true %}
-{% set pageTitle = "12 days of digital accessibility tips" %}
+{% set pageTitle = "Record a Santa sighting - Accessibility exercise" %}
 
 {% block content %}
 
-<h1 class="govuk-heading-xl">Elf-cessability induction at Santa HQ</h1>
+<h1 class="govuk-heading-xl">Record a Santa sighting</h1>
 
 <p class="govuk-body">
-  Welcome to the annual festive review led by the
-  <strong>Department of Elfish Affairs</strong> (DEA). In the run-up to Christmas,
-  the DEA carries out a series of quick accessibility checks across the systems
-  used by Santa HQ, from the Workshop Log to the Reindeer Health Monitor.
+  Welcome to the <strong>Department of Elfish Affairs</strong> (DEA).
 </p>
 
 <p class="govuk-body">
-  This year, you have been recruited as a Junior <strong>Elf-cessability Specialist</strong>.
-  You will work through a set of short, practical accessibility tasks that help
-  make North Pole digital services more inclusive.
+  The Department of Elfish Affairs has launched a new digital service
+  that allows members of the public to report sightings of Santa Claus
+  and other unusual Christmas activity.
 </p>
 
 <p class="govuk-body">
-  Each task should take around five minutes and focuses on a common accessibility issue
-  found in real services. Some days you will spot issues by eye, and on other days
-  you will use simple testing tools to help you.
+  Before the service is officially launched, the department needs
+  your help to make sure it is accessible to everyone.
 </p>
 
-<h2 class="govuk-heading-m">The special elf testing tool</h2>
+<h2 class="govuk-heading-m">Your task</h2>
+
+<p class="govuk-body">
+  You have been recruited as an Elf-cessability Specialist to review
+  the service and identify any potential accessibility issues.
+</p>
+
+<p class="govuk-body">
+  Work through the service as if you were a member of the public
+  reporting a Santa sighting.
+</p>
+
+<p class="govuk-body">
+  As you work through the service, consider:
+</p>
+
+<ul class="govuk-list govuk-list--bullet">
+  <li>any accessibility issues you encounter</li>
+  <li>how these issues might affect different users</li>
+  <li>which WCAG 2.2 success criteria may not be met</li>
+  <li>how the issues could be resolved</li>
+</ul>
+
+<h2 class="govuk-heading-m">Accessibility testing</h2>
+
+<p class="govuk-body">
+  You can use a combination of manual and automated accessibility
+  testing techniques to complete this exercise.
+</p>
+
+<p class="govuk-body">
+  These could include:
+</p>
+
+<ul class="govuk-list govuk-list--bullet">
+  <li>keyboard navigation</li>
+  <li>browser zoom</li>
+  <li>automated accessibility testing tools</li>
+  <li>assistive technology</li>
+</ul>
+
+<h3 class="govuk-heading-s">WAVE accessibility evaluation tool</h3>
 
 <p class="govuk-body">
   The elves use a special testing tool called the
@@ -35,42 +72,45 @@
 </p>
 
 <p class="govuk-body">
-  WAVE is a browser extension that highlights potential accessibility issues on a page,
-  such as missing text alternatives, poor contrast, or structural problems.
+  WAVE is a browser extension that can help you identify potential
+  accessibility issues on a web page.
 </p>
 
 <p class="govuk-body">
   You can install the WAVE browser extension from the
-  <a href="https://wave.webaim.org/extension/" class="govuk-link">WAVE website</a>.
+  <a href="https://wave.webaim.org/extension/" class="govuk-link">
+    WAVE website
+  </a>.
 </p>
 
 <p class="govuk-body">
-  Automated tools like WAVE are helpful for finding issues quickly, but they do not
-  catch everything. Throughout the 12 tasks, you will learn when tools are useful
-  and when elf judgement is essential.
+  Remember that automated testing tools cannot identify every
+  accessibility issue. Manual testing and human judgement are
+  essential parts of an accessibility review.
 </p>
 
-<div class="calendar">
+<h2 class="govuk-heading-m">Start the exercise</h2>
 
-  {% for day in range(1, 13) %}
+<p class="govuk-body">
+  This is a fictional service created for accessibility training.
+  Do not enter any real personal information.
+</p>
 
-    {% if (currentYear > 2025) or (currentYear == 2025 and day <= currentDay) %}
-      <a
-        href="/advent-calendar/day-{{ day }}"
-        class="calendar-day"
-        aria-label="Open task for Day {{ day }} to view the accessibility check"
-        {% if currentYear == 2025 and day == currentDay %} aria-current="date" {% endif %}
-      >
-        Day {{ day }}
-      </a>
-    {% else %}
-      <p class="calendar-day calendar-day-disabled" aria-hidden="true">
-        Task {{ day }} not yet available
-      </p>
-    {% endif %}
-
-  {% endfor %}
-
-</div>
+<a href="/start"
+   role="button"
+   draggable="false"
+   class="govuk-button govuk-button--start"
+   data-module="govuk-button">
+  Start the exercise
+  <svg class="govuk-button__start-icon"
+       xmlns="http://www.w3.org/2000/svg"
+       width="17.5"
+       height="19"
+       viewBox="0 0 33 40"
+       aria-hidden="true"
+       focusable="false">
+    <path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/>
+  </svg>
+</a>
 
 {% endblock %}

@@ -1,0 +1,41 @@
+{% extends "/layouts/main.html" %}
+{% set pageTitle = "Tell us about your sighting" %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">Tell us about your sighting</h1>
+
+<p class="govuk-body">
+  Describe what happened in as much detail as you can.
+</p>
+
+<p class="govuk-body">You could include:</p>
+
+<ul class="govuk-list govuk-list--bullet">
+  <li>what you saw or heard</li>
+  <li>what Santa or the reindeer looked like</li>
+  <li>how long the sighting lasted</li>
+  <li>which direction Santa was travelling</li>
+</ul>
+
+<form action="questions/upload-evidence" method="post">
+
+  {{ govukCharacterCount({
+    name: "sighting-description",
+    id: "sighting-description",
+    maxlength: 500,
+    rows: 6,
+    label: {
+      text: "Description of your sighting",
+      classes: "govuk-label--m"
+    },
+    value: data["sighting-description"]
+  }) }}
+
+  {{ govukButton({
+    text: "Continue"
+  }) }}
+
+</form>
+
+{% endblock %}

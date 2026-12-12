@@ -1,0 +1,63 @@
+{% extends "/layouts/main.html" %}
+{% set pageTitle = "When did the sighting take place?" %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">
+  When did the sighting take place?
+</h1>
+
+<form action="questions/sighting-location" method="post">
+
+  {{ govukDateInput({
+    id: "sighting-date",
+    namePrefix: "sighting-date",
+    fieldset: {
+      legend: {
+        text: "Date of sighting",
+        classes: "govuk-fieldset__legend--m"
+      }
+    },
+    hint: {
+      text: "For example, 24 12 2026."
+    },
+    items: [
+      {
+        name: "day",
+        classes: "govuk-input--width-2",
+        value: data["sighting-date-day"]
+      },
+      {
+        name: "month",
+        classes: "govuk-input--width-2",
+        value: data["sighting-date-month"]
+      },
+      {
+        name: "year",
+        classes: "govuk-input--width-4",
+        value: data["sighting-date-year"]
+      }
+    ]
+  }) }}
+
+  {{ govukInput({
+    label: {
+      text: "Time of sighting (optional)",
+      classes: "govuk-label--m"
+    },
+    hint: {
+      text: "For example, 11:30pm."
+    },
+    id: "sighting-time",
+    name: "sighting-time",
+    classes: "govuk-input--width-10",
+    value: data["sighting-time"]
+  }) }}
+
+  {{ govukButton({
+    text: "Continue"
+  }) }}
+
+</form>
+
+{% endblock %}

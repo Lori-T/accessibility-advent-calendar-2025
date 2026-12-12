@@ -1,0 +1,59 @@
+{% extends "/layouts/main.html" %}
+{% set pageTitle = "What did you see or hear?" %}
+
+{% block content %}
+
+<form action="questions/sighting-date" method="post">
+
+  {{ govukCheckboxes({
+    name: "sighting-type",
+    fieldset: {
+      legend: {
+        text: "What did you see or hear?",
+        isPageHeading: true,
+        classes: "govuk-fieldset__legend--xl"
+      }
+    },
+    hint: {
+      text: "Select all that apply."
+    },
+    values: data["sighting-type"],
+    items: [
+      {
+        value: "Santa Claus",
+        text: "Santa Claus"
+      },
+      {
+        value: "Santa's sleigh",
+        text: "Santa's sleigh"
+      },
+      {
+        value: "Reindeer",
+        text: "Reindeer"
+      },
+      {
+        value: "Elves",
+        text: "Elves"
+      },
+      {
+        value: "Sleigh bells",
+        text: "Sleigh bells"
+      },
+      {
+        value: "Unusual lights in the sky",
+        text: "Unusual lights in the sky"
+      },
+      {
+        value: "Something else",
+        text: "Something else"
+      }
+    ]
+  }) }}
+
+  {{ govukButton({
+    text: "Continue"
+  }) }}
+
+</form>
+
+{% endblock %}

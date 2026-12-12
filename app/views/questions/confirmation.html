@@ -1,0 +1,48 @@
+{% extends "/layouts/main.html" %}
+{% set hideBackLink = true %}
+{% set pageTitle = "Report submitted" %}
+
+{% block content %}
+
+{{ govukPanel({
+  titleText: "Report submitted",
+  html: "Your reference number is<br><strong>SANTA-2026-001</strong>"
+}) }}
+
+<p class="govuk-body">
+  Thank you for reporting your Santa sighting.
+</p>
+
+<h2 class="govuk-heading-m">What happens next</h2>
+
+<p class="govuk-body">
+  The Department of Elfish Affairs will review your report.
+</p>
+
+<p class="govuk-body">
+  We may contact you if we need more information about your sighting.
+</p>
+
+<p class="govuk-body">
+  You can view the status of your report at any time.
+</p>
+
+<p class="govuk-body">
+  <a href="questions/view-reports" class="govuk-link">
+    View your reports
+  </a>
+</p>
+
+<p class="govuk-body">
+  <a href="questions/start" class="govuk-link">
+    Record another Santa sighting
+  </a>
+</p>
+
+<p class="govuk-body">
+  <a href="/" class="govuk-link">
+    Return to the exercise homepage
+  </a>
+</p>
+
+{% endblock %}

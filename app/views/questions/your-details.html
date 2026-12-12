@@ -1,0 +1,55 @@
+{% extends "/layouts/main.html" %}
+{% set pageTitle = "What are your details?" %}
+
+{% block content %}
+
+<h1 class="govuk-heading-xl">What are your details?</h1>
+
+<p class="govuk-body">
+  We may need to contact you if we need more information
+  about your sighting.
+</p>
+
+<form action="questions/sighting-type" method="post">
+
+  {{ govukInput({
+    label: {
+      text: "Full name"
+    },
+    id: "full-name",
+    name: "full-name",
+    autocomplete: "name",
+    value: data["full-name"]
+  }) }}
+
+  {{ govukInput({
+    label: {
+      text: "Email address"
+    },
+    id: "email",
+    name: "email",
+    type: "email",
+    autocomplete: "email",
+    spellcheck: false,
+    value: data["email"]
+  }) }}
+
+  {{ govukInput({
+    label: {
+      text: "Telephone number (optional)"
+    },
+    id: "telephone",
+    name: "telephone",
+    type: "tel",
+    autocomplete: "tel",
+    classes: "govuk-input--width-20",
+    value: data["telephone"]
+  }) }}
+
+  {{ govukButton({
+    text: "Continue"
+  }) }}
+
+</form>
+
+{% endblock %}

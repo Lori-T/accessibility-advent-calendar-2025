@@ -1,0 +1,222 @@
+{% extends "/layouts/main.html" %}
+
+{% set pageTitle = "Day 2: Check colour contrast on the Elves’ Control Panel" %}
+{% set currentDayNumber = 2 %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+      text: "Back to home",
+      href: "/"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<h1 class="govuk-heading-l">Day 2: Check colour contrast on the Elves’ Control Panel</h1>
+
+<p class="govuk-body">
+  Overnight, the <strong>Department of Elfish Affairs</strong> received a report from
+  Santa’s workshop that parts of the <strong>Elves’ Control Panel</strong> are hard to read.
+  Some elves say text blends into the background, particularly during early-morning shifts
+  or when working in low light.
+</p>
+
+<p class="govuk-body">
+  Today, you are reviewing part of the Control Panel to learn how to check whether
+  text and controls meet minimum colour contrast requirements. Poor contrast does
+  not just affect people with visual impairments - it can impact any elf using a
+  screen in bright light (snow blindness is common in the North Pole), on a low-quality display, or when sleepy.
+</p>
+
+
+<h2 class="govuk-heading-m">Your mission today</h2>
+<p class="govuk-body">
+  Learn how to check that text and interactive elements have enough colour contrast
+  to be readable.
+</p>
+
+<h2 class="govuk-heading-m">Quick 5-minute check</h2>
+<ul class="govuk-list govuk-list--bullet">
+  <li>
+    normal body text must have a contrast ratio of at least <strong>4.5:1</strong>
+    so it can be read by people with low vision
+  </li>
+  <li>
+    large text (18px or larger, or 14px bold) must have a contrast ratio of at least
+    <strong>3:1</strong>
+  </li>
+  <li>
+    text in buttons, links and form controls must also meet contrast requirements,
+    not just body text
+  </li>
+  <li>
+    placeholder text often fails contrast and should not be the only way information
+    is conveyed
+  </li>
+  <li>
+    do not rely on visual judgement alone - contrast that looks fine to you may fail
+    for others
+  </li>
+</ul>
+
+
+<hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+
+<h2 class="govuk-heading-m">Review the Elves’ Control Panel</h2>
+<p class="govuk-body">
+  The following example is a simplified section of the Control Panel showing examples of good and bad
+  colour contrast. The failing examples rely on colours that are too similar in brightness, making the text harder to distinguish from the background.
+</p>
+
+
+<div class="govuk-!-padding-4" style="background: #f1f1f1; border-radius: 8px;">
+
+  <h3 class="govuk-heading-s">
+      Workshop status
+  </h3>
+
+  <p style="color: #9b9b9b;">
+    <span aria-hidden="true">🧸 </span>
+    Current toy output is running as expected across all workshops.
+  </p>
+
+  <p style="color: #333;">
+    <span aria-hidden="true">🛷 </span>
+    Sleigh maintenance checks are complete and ready for the next flight.
+  </p>
+
+  <button class="govuk-button" style="background:#c00; color:#fff;">
+        Update toy schedule
+  </button>
+
+  <button class="govuk-button" style="background:#f5c5c5; color:#c00;">
+        Review delivery notes
+  </button>
+
+</div>
+
+<details class="govuk-details govuk-!-margin-top-4">
+  <summary class="govuk-details__summary">
+    <span class="govuk-details__summary-text">
+      Show answers and explanation
+      <span class="govuk-visually-hidden">
+        for colour contrast examples
+      </span>
+    </span>
+  </summary>
+
+  <div class="govuk-details__text">
+
+    <p class="govuk-body">
+      The examples above include both passing and failing colour contrast.
+    </p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>
+        The light grey 'Curent toy output...' text fails contrast.
+        <span class="govuk-visually-hidden">
+          It has a contrast ratio of approximately 2.3 to 1.
+        </span>
+        It does not meet the minimum requirement of 4.5:1 for normal text.
+      </li>
+
+      <li>
+        The darker text 'Sleigh maintenance checks...' passes contrast requirements.
+        <span class="govuk-visually-hidden">
+          It has a contrast ratio of approximately 12.6 to 1.
+        </span>
+        It comfortably exceeds the minimum requirement.
+      </li>
+
+      <li>
+        The dark red button 'Update toy schedule' with white text passes contrast.
+        <span class="govuk-visually-hidden">
+          The contrast ratio is approximately 7.4 to 1.
+        </span>
+      </li>
+
+      <li>
+        The pale pink button 'Review delivery notes' with red text fails contrast.
+        <span class="govuk-visually-hidden">
+          The contrast ratio is approximately 2.6 to 1.
+        </span>
+      </li>
+    </ul>
+
+  </div>
+</details>
+
+
+
+<h2 class="govuk-heading-m">Finding this issue using the special elf testing tool</h2>
+<p class="govuk-body">
+  The elves use the <strong>Web Accesibility Viewer for Elves (WAVE)</strong>
+  to help identify colour contrast issues.
+</p>
+
+<p class="govuk-body">
+  When WAVE is run on a page, it highlights text and controls that do not meet minimum
+  contrast requirements and provides information about the contrast ratios used.
+</p>
+
+<p class="govuk-body">
+  This can help you identify potential problems quickly, but it is still important to
+  consider whether colour is being used in a way that is clear and usable for everyone.
+</p>
+
+<p class="govuk-body"> The elves sometimes use <a href="https://webaim.org/resources/contrastchecker/" class="govuk-link">WebAIM's Contrast Checker</a> to verify their colour choices too.</p>
+
+<h2 class="govuk-heading-m">What this checks for</h2>
+<p class="govuk-body">
+    <strong><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" class="govuk-link" target="_blank">1.4.3 contrast (minimum) (opens in a new tab)</a></strong> Text must be readable against its background.
+</p>
+
+<h2 class="govuk-heading-m">Why this matters</h2>
+<p class="govuk-body">
+  Poor colour contrast can make content difficult or impossible to read for people
+  with low vision or colour vision deficiencies. It also affects users in everyday
+  situations - such as using a screen in sunlight, on older devices, or when fatigued.
+</p>
+
+<p class="govuk-body">
+  When contrast is too low, users may miss important information, make mistakes,
+  or abandon tasks altogether. Good contrast improves readability for everyone,
+  not just people with disabilities.
+</p>
+<p class="govuk-body">
+  A common misconception is that increasing font size or using bold text fixes
+  contrast issues. While size can help, colour contrast must still meet minimum
+  requirements.
+</p>
+
+
+<h2 class="govuk-heading-m">Bonus challenge</h2>
+<p class="govuk-body">
+  Use a contrast checker to test the failing examples above.
+  What colour changes would make them pass?
+</p>
+
+{{ super() }}
+{% endblock %}
+
+{% block dayNavigation %}
+<div class="govuk-!-margin-top-6 govuk-!-margin-bottom-6">
+  <nav class="govuk-body" aria-label="Day navigation">
+
+    {% if currentDayNumber > 1 %}
+      <a class="govuk-link govuk-!-margin-right-4"
+         href="/advent-calendar/day-{{ currentDayNumber - 1 }}">
+        ← Previous day
+      </a>
+    {% endif %}
+
+    {% if currentDayNumber < 12 %}
+      <a class="govuk-link"
+         href="/advent-calendar/day-{{ currentDayNumber + 1 }}">
+        Next day →
+      </a>
+    {% endif %}
+
+  </nav>
+</div>
+{% endblock %}
